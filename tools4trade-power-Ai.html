@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gemini AI Demo</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-robot-section {
+      width: 100%;
+      height: 100%;
+      background: url("https://cdn.shopify.com/s/files/1/0672/7686/5833/files/robo-back-image.jpg?v=1758010273") no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0px;
+      position: relative;
+    }
+
+    h2 {
+      color: #c51e1e;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    textarea {
+      width: 400px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      resize: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      background: #4a90e2;
+      color: white;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #357ab8;
+      transform: scale(1.05);
+    }
+
+    .response-box {
+      margin-top: 20px;
+      width: 420px;
+      min-height: 100px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      font-size: 15px;
+      color: #222;
+      line-height: 1.5;
+      white-space: pre-wrap; /* keeps formatting */
+      text-align: left;
+      overflow: auto;
+      height: 400px;
+    }
+    .inner-search-form {
+    position: absolute;
+    right: 20%;
+    top: 10%;
+}
+  </style>
+</head>
+<body>
+  <div class="main-robot-section">
+    <div class="inner-search-form">
+    <h2>🤖 Tools4Trade AI Robot</h2>
+    <textarea id="prompt" rows="5" placeholder="Type your question here..."></textarea><br>
+    <button onclick="askGemini()">Generate</button>
+
+    <div class="response-box" id="response"></div>
+  </div>
+</div>
+  <script>
+    async function askGemini() {
+      const prompt = document.getElementById("prompt").value;
+      const resBox = document.getElementById("response");
+      resBox.innerHTML = "Thinking... ⏳";
+
+      const res = await fetch("https://miniai-geminiai-tool4trade.onrender.com/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt })
+      });
+
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "No response";
+
+      // Clear box
+      resBox.innerHTML = "";
+
+      // Typing effect
+      let i = 0;
+      function typeWriter() {
+        if (i < text.length) {
+          resBox.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typeWriter, 25); // typing speed (ms)
+        }
+      }
+      typeWriter();
+    }
+  </script>
+</body>
+</html>
