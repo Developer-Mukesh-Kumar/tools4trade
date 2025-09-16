@@ -77,22 +77,22 @@
       height: 400px;
     }
     .inner-search-form {
-    position: absolute;
-    right: 20%;
-    top: 10%;
-}
+      position: absolute;
+      right: 20%;
+      top: 10%;
+    }
   </style>
 </head>
 <body>
   <div class="main-robot-section">
     <div class="inner-search-form">
-    <h2>🤖 Tools4Trade AI Robot</h2>
-    <textarea id="prompt" rows="5" placeholder="Type your question here..."></textarea><br>
-    <button onclick="askGemini()">Generate</button>
+      <h2>🤖 Tools4Trade AI Robot</h2>
+      <textarea id="prompt" rows="5" placeholder="Type your question here..."></textarea><br>
+      <button onclick="askGemini()">Generate</button>
 
-    <div class="response-box" id="response"></div>
+      <div class="response-box" id="response"></div>
+    </div>
   </div>
-</div>
   <script>
     async function askGemini() {
       const prompt = document.getElementById("prompt").value;
@@ -122,6 +122,14 @@
       }
       typeWriter();
     }
+
+    // ✅ Enter = Generate | Shift+Enter = New line
+    document.getElementById("prompt").addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault(); // stop default newline
+        askGemini(); // trigger button
+      }
+    });
   </script>
 </body>
 </html>
